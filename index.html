@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knee Osteoarthritis Pain Scale Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            overflow: hidden;
+        }
+
+        .main-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .main-header h1 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 2.2em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .main-header .icon {
+            font-size: 1.2em;
+        }
+
+        .main-header p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+
+        .content {
+            padding: 0 20px 30px 20px;
+        }
+
+        .section-title {
+            font-size: 1.6em;
+            color: #2d3748;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        .stage {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 6px solid;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .stage:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .stage.mild {
+            border-left-color: #38a169;
+            background: linear-gradient(135deg, #f0fff4 0%, #e6fffa 100%);
+        }
+
+        .stage.moderate {
+            border-left-color: #ed8936;
+            background: linear-gradient(135deg, #fffaf0 0%, #fefcbf 100%);
+        }
+
+        .stage.severe {
+            border-left-color: #e53e3e;
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7e2 100%);
+        }
+
+        .stage.end-stage {
+            border-left-color: #805ad5;
+            background: linear-gradient(135deg, #faf5ff 0%, #e9d8fd 100%);
+        }
+
+        .stage-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stage-number {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .mild .stage-number { background: #38a169; }
+        .moderate .stage-number { background: #ed8936; }
+        .severe .stage-number { background: #e53e3e; }
+        .end-stage .stage-number { background: #805ad5; }
+
+        .stage-title {
+            flex: 1;
+        }
+
+        .stage-title h3 {
+            font-size: 1.5em;
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .pain-level {
+            font-size: 1em;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .symptoms {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .symptoms li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #4a5568;
+            line-height: 1.7;
+            font-size: 1em;
+        }
+
+        .symptoms li:before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: inherit;
+            font-size: 1.2em;
+        }
+
+        .action-box {
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 15px;
+            border: 2px solid;
+            position: relative;
+        }
+
+        .mild .action-box {
+            background: rgba(56, 161, 105, 0.1);
+            border-color: #38a169;
+            color: #2f855a;
+        }
+
+        .moderate .action-box {
+            background: rgba(237, 137, 54, 0.1);
+            border-color: #ed8936;
+            color: #c05621;
+        }
+
+        .severe .action-box,
+        .end-stage .action-box {
+            background: rgba(229, 62, 62, 0.1);
+            border-color: #e53e3e;
+            color: #c53030;
+        }
+
+        .action-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            color: white;
+            font-weight: bold;
+        }
+
+        .mild .action-icon { background: #38a169; }
+        .moderate .action-icon { background: #ed8936; }
+        .severe .action-icon, .end-stage .action-icon { background: #e53e3e; }
+
+        .action-box p {
+            font-size: 1.05em;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .cta-section h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .cta-section p {
+            font-size: 1.15em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            background: white;
+            color: #3182ce;
+            padding: 18px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.15em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            background: #f7fafc;
+        }
+
+        .highlight {
+            background: rgba(66, 153, 225, 0.15);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+            color: #2b6cb0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 0;
+            }
+            
+            .main-header {
+                padding: 25px 15px;
+            }
+            
+            .main-header h1 {
+                font-size: 1.8em;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .main-header p {
+                font-size: 1.1em;
+            }
+            
+            .content {
+                padding: 0 15px 25px 15px;
+            }
+            
+            .stage {
+                padding: 20px;
+            }
+
+            .stage-title h3 {
+                font-size: 1.3em;
+            }
+
+            .cta-section {
+                padding: 30px 20px;
+                border-radius: 0;
+            }
+
+            .cta-section h3 {
+                font-size: 1.7em;
+            }
+
+            .cta-button {
+                padding: 15px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Header Section -->
+        <div class="main-header">
+            <h1>
+                <span class="icon">🔍</span>
+                Knee Osteoarthritis Pain Scale Assessment
+            </h1>
+            <p>Understand your symptoms and know when to seek medical attention</p>
+        </div>
+
+        <div class="content">
+            <div class="section-title">Understanding Knee Osteoarthritis Stages & Pain Levels</div>
+
+            <!-- Stage 1: Mild -->
+            <div class="stage mild">
+                <div class="stage-header">
+                    <div class="stage-number">1</div>
+                    <div class="stage-title">
+                        <h3>Mild Knee Osteoarthritis</h3>
+                        <div class="pain-level">Pain Level: 1-3/10 | Early Warning Signs</div>
+                    </div>
+                </div>
+                
+                <ul class="symptoms">
+                    <li>Occasional <span class="highlight">knee pain</span> after prolonged activity</li>
+                    <li>Mild morning stiffness lasting less than 30 minutes</li>
+                    <li>Slight discomfort when climbing stairs</li>
+                    <li>No visible swelling or deformity</li>
+                    <li>Joint space narrowing beginning to appear on X-rays</li>
+                </ul>
+
+                <div class="action-box">
+                    <div class="action-title">
+                        <div class="action-icon">✓</div>
+                        Action Recommended:
+                    </div>
+                    <p>Start preventive measures: low-impact exercise, weight management, consider stem cell therapy consultation. <span class="highlight">Care for osteoarthritis in knee</span> is most effective at this stage.</p>
+                </div>
+            </div>
+
+            <!-- Stage 2: Moderate -->
+            <div class="stage moderate">
+                <div class="stage-header">
+                    <div class="stage-number">2</div>
+                    <div class="stage-title">
+                        <h3>Moderate Knee Osteoarthritis</h3>
+                        <div class="pain-level">Pain Level: 4-6/10 | Daily Activity Impact</div>
+                    </div>
+                </div>
+                
+                <ul class="symptoms">
+                    <li>Regular <span class="highlight">knee pain</span> during daily activities</li>
+                    <li>Morning stiffness lasting 30-60 minutes</li>
+                    <li>Noticeable difficulty with stairs and kneeling</li>
+                    <li>Intermittent swelling after activity</li>
+                    <li>Grinding or cracking sounds during movement</li>
+                </ul>
+
+                <div class="action-box">
+                    <div class="action-title">
+                        <div class="action-icon">⚠</div>
+                        Medical Attention Needed:
+                    </div>
+                    <p>Schedule appointment with orthopedic specialist. <span class="highlight">Knee osteoarthritis</span> treatment options like stem cell therapy are still highly effective. Don't wait until symptoms worsen.</p>
+                </div>
+            </div>
+
+            <!-- Stage 3: Severe -->
+            <div class="stage severe">
+                <div class="stage-header">
+                    <div class="stage-number">3</div>
+                    <div class="stage-title">
+                        <h3>Severe Knee Osteoarthritis</h3>
+                        <div class="pain-level">Pain Level: 7-8/10 | Significant Limitation</div>
+                    </div>
+                </div>
+                
+                <ul class="symptoms">
+                    <li>Constant <span class="highlight">knee pain</span> even at rest</li>
+                    <li>Severe morning stiffness over 1 hour</li>
+                    <li>Significant difficulty walking short distances</li>
+                    <li>Persistent swelling and inflammation</li>
+                    <li>Visible joint deformity beginning</li>
+                </ul>
+
+                <div class="action-box">
+                    <div class="action-title">
+                        <div class="action-icon">🚨</div>
+                        Urgent Medical Care Required:
+                    </div>
+                    <p>Immediate specialist consultation needed. <span class="highlight">Knee pain</span> management and advanced treatments like stem cell therapy may still prevent surgery.</p>
+                </div>
+            </div>
+
+            <!-- Stage 4: End-stage -->
+            <div class="stage end-stage">
+                <div class="stage-header">
+                    <div class="stage-number">4</div>
+                    <div class="stage-title">
+                        <h3>End-Stage Knee Osteoarthritis</h3>
+                        <div class="pain-level">Pain Level: 9-10/10 | Severe Disability</div>
+                    </div>
+                </div>
+                
+                <ul class="symptoms">
+                    <li>Excruciating <span class="highlight">knee pain</span> with minimal movement</li>
+                    <li>Inability to bear weight on affected leg</li>
+                    <li>Severe joint deformity and instability</li>
+                    <li>Complete loss of joint space on imaging</li>
+                    <li>Significant impact on quality of life</li>
+                </ul>
+
+                <div class="action-box">
+                    <div class="action-title">
+                        <div class="action-icon">🏥</div>
+                        Emergency Treatment Needed:
+                    </div>
+                    <p>Comprehensive evaluation for surgical options. While <span class="highlight">cure for osteoarthritis in knee</span> through conservative methods is limited, immediate pain management is crucial.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h3>🏥 Experiencing Knee Pain? Get Professional Assessment</h3>
+            <p>At R3 Life Wellness Center, our medical specialists provide comprehensive knee osteoarthritis evaluation and personalized treatment plans including advanced NK cell therapy and stem cell treatments to help restore your mobility naturally.</p>
+            <a href="https://r3lifewellness.com/en/appointment" target="_blank" class="cta-button">Schedule Free Consultation at R3 Life Wellness</a>
+        </div>
+    </div>
+
+    <script>
+        // Add interactive functionality
+        document.querySelectorAll('.stage').forEach(stage => {
+            stage.addEventListener('click', () => {
+                // Add a subtle animation when clicked
+                stage.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    stage.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Smooth scrolling for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            const stages = document.querySelectorAll('.stage');
+            stages.forEach((stage, index) => {
+                stage.style.animationDelay = `${index * 0.1}s`;
+                stage.style.animation = 'fadeInUp 0.6s ease-out forwards';
+            });
+        });
+
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .stage {
+                opacity: 0;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
